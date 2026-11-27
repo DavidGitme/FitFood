@@ -1,0 +1,8 @@
+# Python 3.10+
+ultralytics>=8.2.0
+opencv-python>=4.9.0
+pillow>=10.0.0
+streamlit>=1.35.0
+plotly>=5.20.0
+numpy
+pytest>=8.0.0
