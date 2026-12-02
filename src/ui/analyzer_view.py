@@ -93,7 +93,8 @@ def render_analyzer(profile):
 
     detections = st.session_state.detections
     if not detections:
-        st.warning("No se detectaron alimentos del catálogo. Intenta mejorar la luz o acercar la cámara.")
+        st.error("❌ La imagen no es un plato de comida o no se reconoció ningún alimento. "
+                 "Sube una foto donde el plato ocupe la mayor parte de la imagen, con buena luz.")
         return
 
     col_img, col_sliders = st.columns(2)

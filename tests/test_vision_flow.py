@@ -73,6 +73,26 @@ def test_detections_with_area_and_non_food_filtered():
     assert annotated.shape == (10, 10, 3)
 
 
+def test_only_non_food_is_rejected():
+    boxes = [FakeBox(0, 0.9), FakeBox(1, 0.8)]
+    masks = [np.ones((10, 10)), np.ones((10, 10))]
+    model = FakeModel(FakeResult({0: "person", 1: "cell phone"}, boxes, FakeMasks(masks)))
+
+    annotated, detections = segment_plate(model, Image.new("RGB", (10, 10)), DB)
+
+    assert detections == []
+
+
+def test_small_food_in_big_photo_is_rejected():
+    small = np.zeros((100, 100))
+    small[:2, :2] = 1  # la comida ocupa menos del 1 % de la foto
+    model = FakeModel(FakeResult({0: "pizza"}, [FakeBox(0, 0.9)], FakeMasks([small])))
+
+    annotated, detections = segment_plate(model, Image.new("RGB", (100, 100)), DB)
+
+    assert detections == []
+
+
 def test_valid_jpg():
     assert validate_image("plato.jpg", image_bytes("JPEG")).size == (20, 20)
 
