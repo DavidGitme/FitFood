@@ -249,6 +249,7 @@ Se mantiene la estructura definida en `PROJECT_SPEC.md` (con `data/models/`, `da
 | 2026-11-26 | Estandarizar gráficos en Streamlit con Plotly | Unifica el gráfico de dona del Plato Saludable y el resumen visual sin duplicar librerías gráficas | Andres Esteban Mesa Yepes - Juan Esteban Serna Grajales |
 | 2026-11-26 | Calcular proporciones del Plato Saludable en gramos (normalizados al 100%) con puntaje 0–100 y sliders de 0–500 g (paso 5 g) | Refleja directamente las porciones estimadas y ajustadas por el usuario con recálculo instantáneo (`< 0.5 s`) sin re-ejecutar YOLO | Andres Esteban Mesa Yepes - Juan Esteban Serna Grajales |
 | 2026-11-26 | Mantener el balance general (50/25/25) separado de las alertas por perfil | Evita ambigüedades entre el equilibrio general del plato y los criterios específicos de cada perfil | Andres Esteban Mesa Yepes - Juan Esteban Serna Grajales |
+| 2026-12-02 | Cambiar `YOLOv8n-seg` (COCO) por `YOLOE-seg` de Ultralytics con las clases del catálogo, y rechazar imágenes que no sean un plato de comida | El modelo COCO solo conocía 10 de los 33 alimentos; YOLOE permite detectar todo el catálogo sin entrenar, sigue siendo local/offline y de la misma librería | David Muñoz |
 
 ## 17. Resultado esperado
 
